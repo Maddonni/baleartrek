@@ -1,0 +1,994 @@
+/* ============================================================
+   BALEARTREK — Global Styles
+   Aesthetic: Mediterranean Nature / Organic Mountain
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── CSS Variables ─────────────────────────────────────────── */
+:root {
+  --green-deep:    #1a3a2a;
+  --green-mid:     #2d6a4f;
+  --green-light:   #52b788;
+  --green-pale:    #d8f3dc;
+  --earth:         #8b5e3c;
+  --earth-light:   #c8a882;
+  --sand:          #f4ede4;
+  --cream:         #faf7f2;
+  --dark:          #111d13;
+  --text-main:     #1c2b1e;
+  --text-muted:    #6b7f6d;
+  --white:         #ffffff;
+
+  --shadow-soft:   0 4px 24px rgba(26, 58, 42, 0.10);
+  --shadow-card:   0 8px 40px rgba(26, 58, 42, 0.13);
+  --shadow-hover:  0 16px 56px rgba(26, 58, 42, 0.22);
+
+  --radius-sm:     8px;
+  --radius-md:     16px;
+  --radius-lg:     28px;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--text-main);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 128px;
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--green-deep);
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 5rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
+
+p { color: var(--text-main); }
+
+a {
+  color: var(--green-mid);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+a:hover { color: var(--green-light); }
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+  height: 68px;
+  background-color: var(--green-deep);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+}
+
+.navbar-container {
+  width: 100%;
+  padding: 0 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--white) !important;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+.logo::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 0;
+  background: var(--green-light);
+  border-radius: 2px;
+  transition: width var(--transition);
+  margin-top: -3px;
+}
+
+.logo:hover::after {
+  width: 100%;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.links a {
+  margin-left: 0;
+  padding: 0.4rem 0.9rem;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
+  font-size: 0.92rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+  border-bottom: none;
+  letter-spacing: 0.01em;
+}
+
+.links a:hover,
+.links a.active {
+  color: var(--white);
+  background: rgba(255,255,255,0.10);
+  border-bottom: none;
+}
+
+.links a.active {
+  background: rgba(82, 183, 136, 0.18);
+  color: var(--green-light);
+}
+
+.user-greeting {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 500;
+}
+
+.logout-btn {
+  margin-left: 0.5rem;
+  padding: 0.4rem 1rem;
+  background: transparent;
+  color: #fca5a5;
+  border: 1px solid rgba(252, 165, 165, 0.4);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-body);
+}
+
+.logout-btn:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: white;
+}
+
+/* ── Hero Section ───────────────────────────────────────────── */
+.position-relative.overflow-hidden {
+  overflow: hidden;
+}
+
+.position-relative.overflow-hidden img {
+  transition: transform 8s ease;
+}
+
+.position-relative.overflow-hidden:hover img {
+  transform: scale(1.04);
+}
+
+/* Hero text */
+.display-1 {
+  font-family: var(--font-display) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.03em;
+  text-shadow: 0 4px 32px rgba(0,0,0,0.4);
+  animation: heroFadeUp 1s ease both;
+}
+
+.display-1 + h6,
+.display-1 + .fs-4 {
+  font-family: var(--font-body);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 1rem !important;
+  opacity: 0.88;
+  animation: heroFadeUp 1s 0.25s ease both;
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Section Titles ─────────────────────────────────────────── */
+section h2 {
+  position: relative;
+  display: inline-block;
+}
+
+section .text-center h2,
+section h2.text-center {
+  display: block;
+}
+
+section h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--green-light), var(--earth-light));
+  border-radius: 2px;
+  margin: 0.6rem auto 0;
+}
+
+/* ── Cards — Island & Trek ──────────────────────────────────── */
+.card {
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+  background: var(--white);
+  transition: transform var(--transition), box-shadow var(--transition);
+  border: none !important;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover) !important;
+}
+
+.card-img-top {
+  transition: transform 0.6s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.06);
+}
+
+.card-body {
+  padding: 1.25rem 1.1rem;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--green-deep);
+  margin-bottom: 0.3rem;
+}
+
+/* Trek card "Sin imagen" placeholder */
+.card .d-flex.align-items-center.justify-content-center[style*="background"] {
+  background: linear-gradient(135deg, var(--green-pale), var(--sand)) !important;
+}
+
+.card .d-flex.align-items-center.justify-content-center span {
+  color: var(--text-muted) !important;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ── Trek Card — View button ───────────────────────────────── */
+.btn-outline-primary {
+  border-color: var(--green-mid) !important;
+  color: var(--green-mid) !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 1rem;
+  transition: all var(--transition);
+}
+
+.btn-outline-primary:hover {
+  background: var(--green-mid) !important;
+  color: var(--white) !important;
+}
+
+/* ── Buttons (general) ──────────────────────────────────────── */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 500;
+  border-radius: var(--radius-sm) !important;
+  transition: all var(--transition);
+  letter-spacing: 0.02em;
+}
+
+.btn-primary {
+  background: var(--green-mid) !important;
+  border-color: var(--green-mid) !important;
+  color: var(--white) !important;
+}
+
+.btn-primary:hover {
+  background: var(--green-deep) !important;
+  border-color: var(--green-deep) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(45, 106, 79, 0.35);
+}
+
+.btn-danger {
+  border-radius: var(--radius-sm) !important;
+}
+
+/* ── Island Card hover (complement IslandCard.css) ──────────── */
+.island-hover {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.island-hover:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: var(--shadow-hover) !important;
+}
+
+/* ── Carousel (FeaturedTreks) ───────────────────────────────── */
+.carousel {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.carousel-item > div {
+  background: linear-gradient(135deg, var(--green-pale) 0%, var(--sand) 100%) !important;
+  cursor: pointer;
+  position: relative;
+}
+
+.carousel-item > div::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(26,58,42,0.3) 100%);
+}
+
+.carousel-item > div h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--green-deep);
+  text-shadow: none;
+  position: relative;
+  z-index: 1;
+}
+
+.carousel-item > div p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1) sepia(1) saturate(2) hue-rotate(90deg);
+}
+
+.carousel-indicators [data-bs-target] {
+  background-color: var(--green-mid) !important;
+  border-radius: 50% !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+/* ── Meeting Card ───────────────────────────────────────────── */
+.d-flex.justify-content-between.align-items-center.p-3.mb-2.border.rounded.bg-light {
+  background: var(--white) !important;
+  border-radius: var(--radius-md) !important;
+  border-color: rgba(45, 106, 79, 0.15) !important;
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--transition);
+}
+
+.d-flex.justify-content-between.align-items-center.p-3.mb-2.border.rounded.bg-light:hover {
+  box-shadow: var(--shadow-card);
+}
+
+/* ── Comment Card ───────────────────────────────────────────── */
+.card.shadow-sm {
+  border-radius: var(--radius-md) !important;
+  border: 1px solid rgba(45, 106, 79, 0.10) !important;
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+footer {
+  background: var(--green-deep) !important;
+  background-image: 
+    radial-gradient(ellipse at 10% 100%, rgba(82,183,136,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 90% 0%, rgba(139,94,60,0.08) 0%, transparent 60%) !important;
+  color: rgba(255,255,255,0.7);
+  padding: 4rem 1.5rem 2rem !important;
+  margin-top: 0 !important;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+footer h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+
+footer h4 {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+footer p, footer li {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.88rem;
+}
+
+footer ul li:hover {
+  color: var(--green-light);
+}
+
+footer a:hover {
+  color: var(--green-light) !important;
+}
+
+/* ── Sections Background — unified cream everywhere ─────────── */
+
+/* Eliminar el nth-child que causaba fondos inconsistentes */
+main section {
+  background-color: transparent;
+}
+
+/* Todos los fondos blancos/light de Bootstrap → crema */
+.bg-white,
+.bg-light,
+.bg-green-50 {
+  background-color: var(--cream) !important;
+}
+
+/* Contenedor global de páginas */
+main {
+  background-color: var(--cream);
+  min-height: 80vh;
+}
+
+/* Separadores visuales entre secciones de TrekPage / MeetingPage */
+.container.mx-auto > section + section {
+  border-top: 1px solid rgba(45, 106, 79, 0.10);
+  padding-top: 3rem;
+  margin-top: 3rem;
+}
+
+/* ── Tables (MeetingsGrid, ProfilePage) ─────────────────────── */
+.table {
+  background-color: var(--cream) !important;
+  color: var(--text-main);
+}
+
+.table thead.table-dark th,
+.card-header.bg-dark {
+  background-color: var(--green-deep) !important;
+  color: var(--white) !important;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 500;
+  border: none;
+}
+
+.card-header.bg-primary {
+  background-color: var(--green-mid) !important;
+  border: none;
+}
+
+.card-header.bg-secondary {
+  background-color: var(--green-deep) !important;
+  border: none;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: rgba(26, 58, 42, 0.03) !important;
+  color: var(--text-main);
+}
+
+.table-hover > tbody > tr:hover > * {
+  background-color: rgba(82, 183, 136, 0.08) !important;
+}
+
+.table thead.table-light th {
+  background-color: var(--sand) !important;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(45, 106, 79, 0.15);
+}
+
+/* ── Card headers ───────────────────────────────────────────── */
+.card-header {
+  border-bottom: none;
+  padding: 1rem 1.25rem;
+}
+
+.card-footer {
+  background: transparent;
+  border-top: 1px solid rgba(45, 106, 79, 0.10);
+}
+
+/* ── List Group (CommentInfo) ───────────────────────────────── */
+.list-group-item {
+  background-color: transparent !important;
+  border-color: rgba(45, 106, 79, 0.10) !important;
+  color: var(--text-main);
+  padding: 1rem 0;
+}
+
+.list-group-item:first-child { border-top: none !important; }
+
+/* ── Alerts ─────────────────────────────────────────────────── */
+.alert-info {
+  background-color: var(--green-pale) !important;
+  border-color: var(--green-light) !important;
+  color: var(--green-deep) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.alert-secondary {
+  background-color: var(--sand) !important;
+  border-color: var(--earth-light) !important;
+  color: var(--text-muted) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+/* ── Badges ─────────────────────────────────────────────────── */
+.badge.bg-success { background-color: var(--green-mid) !important; }
+.badge.bg-warning { background-color: var(--earth-light) !important; color: var(--dark) !important; }
+
+/* ── btn-register (MeetingGrid) ─────────────────────────────── */
+.btn-register {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.8rem;
+  background: var(--green-mid);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: 0 4px 16px rgba(45, 106, 79, 0.3);
+  margin-bottom: 1.5rem;
+}
+
+.btn-register:hover {
+  background: var(--green-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(45, 106, 79, 0.4);
+}
+
+/* ── btn-success ────────────────────────────────────────────── */
+.btn-success {
+  background: var(--green-mid) !important;
+  border-color: var(--green-mid) !important;
+  color: var(--white) !important;
+}
+.btn-success:hover {
+  background: var(--green-deep) !important;
+  border-color: var(--green-deep) !important;
+}
+
+/* ── Forms (CommentsGrid textarea, select) ──────────────────── */
+.form-control,
+.form-select {
+  border: 1.5px solid rgba(45, 106, 79, 0.25) !important;
+  border-radius: var(--radius-sm) !important;
+  background-color: var(--white) !important;
+  color: var(--text-main) !important;
+  font-family: var(--font-body);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--green-light) !important;
+  box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.18) !important;
+  outline: none;
+}
+
+.form-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ── Profile Page heading section ───────────────────────────── */
+section.container h2 + p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ── UserInfo card — override bg-primary header ─────────────── */
+.card-header h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+/* Row label/value in UserInfo */
+.card-body .row .fw-bold {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ── Spinner ────────────────────────────────────────────────── */
+.spinner-border {
+  color: var(--green-mid) !important;
+}
+
+/* ── Utilities ──────────────────────────────────────────────── */
+.shadow-sm {
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Stars */
+svg[style*="facc15"] {
+  filter: drop-shadow(0 1px 2px rgba(250, 204, 21, 0.35));
+}
+
+/* ── Scroll reveal animation ────────────────────────────────── */
+.card {
+  animation: cardFadeIn 0.5s ease both;
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Stagger cards in a row */
+.row > *:nth-child(1) .card { animation-delay: 0.05s; }
+.row > *:nth-child(2) .card { animation-delay: 0.12s; }
+.row > *:nth-child(3) .card { animation-delay: 0.19s; }
+.row > *:nth-child(4) .card { animation-delay: 0.26s; }
+.row > *:nth-child(5) .card { animation-delay: 0.33s; }
+.row > *:nth-child(6) .card { animation-delay: 0.40s; }
+
+/* ── Comment form ───────────────────────────────────────────── */
+.comment-form {
+    background: var(--white);
+    border: 1px solid rgba(45, 106, 79, 0.12);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 0.5rem;
+}
+
+.section-sublabel {
+    font-size: 0.75rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+}
+
+.section-sublabel.pending {
+    color: var(--earth) !important;
+}
+
+/* ── Meeting Header (MeetingGrid) ───────────────────────────── */
+.meeting-label {
+  font-size: 0.78rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.meeting-info-card {
+  background: var(--white);
+  border: 1px solid rgba(45, 106, 79, 0.12);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.meeting-info-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.meeting-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.meeting-info-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.meeting-info-value {
+  font-size: 1rem;
+  color: var(--green-deep);
+  font-weight: 600;
+  font-family: var(--font-display);
+}
+
+.meeting-status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.meeting-status-badge.open {
+  background: var(--green-pale);
+  color: var(--green-mid);
+}
+
+.meeting-status-badge.closed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.meeting-action {
+  border-top: 1px solid rgba(45, 106, 79, 0.10);
+  padding-top: 1.25rem;
+}
+
+.btn-unregister {
+  background: transparent !important;
+  color: #b91c1c !important;
+  border: 1.5px solid #fca5a5 !important;
+  box-shadow: none !important;
+}
+
+.btn-unregister:hover {
+  background: #ef4444 !important;
+  color: var(--white) !important;
+  border-color: #ef4444 !important;
+}
+
+/* ── Section Meeting ID heading — override anterior ─────────── */
+section.container > h1:first-child {
+  display: none; /* ahora lo gestiona .meeting-label */
+}
+
+
+/* LoginPage está fuera del Layout (sin Navbar/Footer), necesita su propio fondo */
+body:has(#root > div > div > div > div > input) {
+  background: var(--green-deep);
+}
+
+/* Wrapper genérico para el login sin estilos */
+div:has(> h1 + input[type="email"]) {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+div:has(> h1 + input[type="email"]) h1 {
+  font-family: var(--font-display);
+  color: var(--white);
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+div:has(> h1 + input[type="email"]) input {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.12);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+div:has(> h1 + input[type="email"]) input::placeholder {
+  color: rgba(255,255,255,0.55);
+}
+
+div:has(> h1 + input[type="email"]) input:focus {
+  border-color: var(--green-light);
+  background: rgba(255,255,255,0.18);
+}
+
+div:has(> h1 + input[type="email"]) button {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  padding: 0.8rem;
+  background: var(--green-light);
+  color: var(--green-deep);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-top: 0.5rem;
+  letter-spacing: 0.03em;
+}
+
+div:has(> h1 + input[type="email"]) button:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+div:has(> h1 + input[type="email"]) p {
+  color: rgba(255,255,255,0.7);
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ── Register Page ──────────────────────────────────────────── */
+.container.mt-5 > .row.justify-content-center {
+  min-height: calc(100vh - 68px);
+  align-items: center;
+}
+
+/* Card del registro */
+.card.p-4.shadow {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  background: var(--white);
+  border: none !important;
+  padding: 2.5rem !important;
+}
+
+.card.p-4.shadow h2 {
+  font-family: var(--font-display);
+  color: var(--green-deep);
+  font-size: 1.9rem;
+}
+
+.card.p-4.shadow small a {
+  color: var(--green-mid);
+  font-weight: 500;
+}
+
+.alert-danger {
+  background-color: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #b91c1c !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.alert-success {
+  background-color: var(--green-pale) !important;
+  border-color: var(--green-light) !important;
+  color: var(--green-deep) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* ── Meeting ID heading (MeetingGrid h1) ────────────────────── */
+/* El h1 que muestra el ID del meeting queda demasiado grande */
+section.container > h1:first-child {
+  font-size: 1rem !important;
+  font-family: var(--font-body) !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+section.container > h1:first-child::before {
+  content: 'Meeting #';
+}
+
+section.container > h1:first-child::after {
+  display: none;
+}
+
+/* ── Carousel — más presencia ───────────────────────────────── */
+.carousel-item > div {
+  background: linear-gradient(135deg, #c8e6c9 0%, #e8f5e9 40%, var(--sand) 100%) !important;
+}
+
+/* ── Navbar logo — evitar que se corte ──────────────────────── */
+.navbar h2.logo {
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Asegurar que el container del navbar no colapsa el logo */
+.navbar .container,
+.navbar > .container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+/* ── Comment cards — separación visual del fondo crema ─────── */
+.card.shadow-sm.flex-fill {
+  background: var(--white) !important;
+  border: 1px solid rgba(45, 106, 79, 0.10) !important;
+  box-shadow: 0 2px 16px rgba(26, 58, 42, 0.08) !important;
+}
+
+/* Hacer el título "Comment" más discreto/elegante */
+.card.shadow-sm .card-title {
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted) !important;
+  font-family: var(--font-body) !important;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(45, 106, 79, 0.10);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 1rem;
+  }
+
+  .links a {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+}

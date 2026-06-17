@@ -1,0 +1,76 @@
+/* Footer general */
+footer {
+  background-color: #1e293b; /* mismo tono oscuro que el navbar */
+  color: #cbd5e1; /* color de texto similar al de los links del navbar */
+  margin-top: 4rem; /* equivalente a mt-16 */
+  padding: 2.5rem 1.5rem; /* px-6 py-10 */
+  font-family: sans-serif; /* consistente con navbar */
+}
+
+/* Contenedor interno con grid responsive */
+footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2rem; /* gap-8 */
+}
+
+@media (min-width: 768px) {
+  footer .container {
+    grid-template-columns: repeat(3, 1fr); /* md:grid-cols-3 */
+  }
+}
+
+/* Logo / nombre principal del footer */
+footer h3 {
+  font-size: 1.25rem; /* text-xl */
+  font-weight: bold;
+  margin-bottom: 1rem; /* mb-4 */
+  color: #f8fafc; /* un blanco suave como contraste */
+}
+
+/* Subtítulos secciones */
+footer h4 {
+  font-weight: 600; /* font-semibold */
+  margin-bottom: 0.75rem; /* mb-3 */
+  color: #f8fafc;
+}
+
+/* Párrafos y textos normales */
+footer p, footer li {
+  font-size: 0.875rem; /* text-sm */
+  line-height: 1.5;
+}
+
+/* Listas de links */
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer ul li {
+  margin-bottom: 0.5rem; /* space-y-2 */
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+footer ul li:hover {
+  color: white;
+}
+
+/* Contacto y copyright */
+footer .contact p {
+  margin-top: 0.5rem; /* mt-2 */
+}
+
+/* Opcional: link hover en general */
+footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+footer a:hover {
+  color: white;
+}
